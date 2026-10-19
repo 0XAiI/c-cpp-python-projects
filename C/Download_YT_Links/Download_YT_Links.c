@@ -49,13 +49,6 @@ bool escape_shell_arg(char *dst, size_t dst_len, const char *src) {
   return true;
 }
 
-void get_unique_output(char *buffer, const char *extension) {
-  const char *dir_name = "Music";
-  MKDIR(dir_name);
-
-  snprintf(buffer, MAX_PATH, "./Music/default_output.%s", extension);
-}
-
 void play_file(const char *path) {
   if (path == NULL) {
     fprintf(stderr, "Error: NULL path provided\n");
@@ -77,8 +70,11 @@ bool download_media(const char *link, const char *format, const char *options) {
     return false;
   }
 
+  MKDIR("Music");
+
+  // Final file path (used for the "play it now" step)
   char output[MAX_PATH];
-  get_unique_output(output, format);
+  snprintf(output, sizeof(output), "./Music/default_output.%s", format);
 
   char escaped_link[MAX_PATH];
   if (!escape_shell_arg(escaped_link, sizeof(escaped_link), link)) {
@@ -87,8 +83,11 @@ bool download_media(const char *link, const char *format, const char *options) {
   }
 
   char command[MAX_COMMAND];
-  snprintf(command, sizeof(command), "yt-dlp %s -o \"%s\" \"%s\"", options,
-           output, escaped_link);
+  snprintf(command, sizeof(command),
+           "yt-dlp --no-playlist --force-overwrites %s "
+           "-o \"./Music/default_output.%%(ext)s\" \"%s\"",
+           options, escaped_link);
+
   printf("Downloading %s...\n", format);
   int result = system(command);
 
@@ -99,9 +98,8 @@ bool download_media(const char *link, const char *format, const char *options) {
 
   printf("Downloaded to %s\n", output);
 
-  printf("Play it now? (y/n): ");
-  char choice;
-  if (scanf(" %c", &choice) == 1 && (choice == 'y' || choice == 'Y')) {
+  string choice = get_string("Play it now? (y/n): ");
+  if (choice != NULL && (choice[0] == 'y' || choice[0] == 'Y')) {
     play_file(output);
   }
 
@@ -128,9 +126,9 @@ void download_media_menu(const char *prompt, const char *format,
 }
 
 void download_mp4(void) {
-  download_media_menu(
-      "Enter MP4 YouTube link: ", "mp4",
-      "-f mp4/bestvideo+bestaudio/best --merge-output-format mp4");
+  download_media_menu("Enter MP4 YouTube link: ", "mp4",
+                      "-f \"bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*+ba/b\" "
+                      "--merge-output-format mp4");
 }
 
 void download_mp3(void) {
@@ -146,16 +144,17 @@ void download_wav(void) {
 #ifdef __linux__
 bool install_dependencies_for_linux(void) {
   if (system("which yt-dlp > /dev/null") != 0 ||
-      system("which mpv > /dev/null") != 0) {
-    printf("\nRequired tools not found. Install yt-dlp and mpv? (y/n): ");
-    string resp = get_string("Enter your choice: ");
+      system("which mpv > /dev/null") != 0 ||
+      system("which ffmpeg > /dev/null") != 0) {
+    string resp = get_string(
+        "\nRequired tools not found. Install yt-dlp, mpv and ffmpeg? (y/n): ");
 
     if (resp == NULL) {
       return false;
     }
 
     if (resp[0] == 'y' || resp[0] == 'Y') {
-      if (system("sudo apt install -y yt-dlp mpv") != 0) {
+      if (system("sudo apt install -y yt-dlp mpv ffmpeg") != 0) {
         fprintf(stderr, "Installation failed. Please install manually.\n");
         return false;
       }
@@ -168,9 +167,11 @@ bool install_dependencies_for_linux(void) {
 
 #ifdef _WIN32
 bool install_dependencies_for_windows(void) {
-  if (system("where yt-dlp > nul") != 0 || system("where mpv > nul") != 0) {
-    printf("Required tools not found. Install yt-dlp and mpv? (y/n): ");
-    string resp = get_string("Enter your choice: ");
+  if (system("where yt-dlp > nul 2>&1") != 0 ||
+      system("where mpv > nul 2>&1") != 0 ||
+      system("where ffmpeg > nul 2>&1") != 0) {
+    string resp = get_string(
+        "Required tools not found. Install yt-dlp, mpv and ffmpeg? (y/n): ");
 
     if (resp == NULL) {
       return false;
@@ -178,16 +179,19 @@ bool install_dependencies_for_windows(void) {
 
     if (resp[0] == 'y' || resp[0] == 'Y') {
       if (system("winget install yt-dlp.yt-dlp > nul") != 0 ||
-          system("winget install -e --id mpv.net > nul") != 0) {
+          system("winget install -e --id mpv.net > nul") != 0 ||
+          system("winget install -e --id Gyan.FFmpeg > nul") != 0) {
         fprintf(stderr, "Installation failed. Please install manually.\n");
         return false;
       }
-      printf("Dependencies installed successfully.\n");
+      printf("Dependencies installed successfully. Restart your terminal so "
+             "the new tools are found.\n");
     }
   }
   return true;
 }
 #endif
+
 void menu(void) {
 #ifdef __linux__
   if (!install_dependencies_for_linux()) {
@@ -211,7 +215,7 @@ void menu(void) {
     string choice = get_string("Choose an option: ");
 
     if (choice == NULL) {
-      continue;
+      return; // EOF (Ctrl+D) - exit instead of looping forever
     }
 
     if (choice[0] == '1') {

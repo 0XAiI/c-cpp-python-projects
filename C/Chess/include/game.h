@@ -3,7 +3,6 @@
 
 #include "board.h"
 #include "config.h"
-#include "menu.h"
 #include "piece.h"
 #include "promotion.h"
 #include "sound.h"
@@ -12,7 +11,6 @@
 #include <stdbool.h>
 
 typedef struct {
-  Menu menu;
   GameState state;
   PromotionPrompt promotion;
 

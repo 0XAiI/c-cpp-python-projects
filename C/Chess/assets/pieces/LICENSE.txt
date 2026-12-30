@@ -1,0 +1,9 @@
+Chess piece SVGs and derived PNGs in this folder are from the "cburnett" set
+as distributed by the Lichess project (https://github.com/lichess-org/lila).
+
+Author: Colin M.L. Burnett (https://en.wikipedia.org/wiki/User:Cburnett)
+Source: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+License: GPL-2.0-or-later (see Lichess COPYING.md / GPLv2+ notice)
+
+These assets were downloaded for use in this project; keep this notice with
+redistributions of the piece images.

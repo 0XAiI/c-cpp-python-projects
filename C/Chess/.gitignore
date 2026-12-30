@@ -1,0 +1,29 @@
+# Build directories
+/build/
+/cmake-build-*/
+/out/
+
+# CMake generated files (in-source builds)
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/Makefile
+/compile_commands.json
+
+# Binaries / objects
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+my_chess
+
+# Editor/OS noise
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo

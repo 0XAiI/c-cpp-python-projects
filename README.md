@@ -11,7 +11,7 @@ A collection of small games, tools, and utilities written in C, C++, and Python.
 ## Projects
 
 ### C
-
+- [Chess](./C/Chess/) - Chess game with a graphical interface, piece movement, legal move validation, and sound effects.
 - [Weather](./C/Weather/) - Current weather for Algerian cities using the OpenWeatherMap API.
 - [TypeGame](./C/TypeGame/) - Typing speed and accuracy game with three difficulty levels.
 - [Functions](./C/Functions/) - Function plotter for common math functions.

@@ -1,24 +1,41 @@
 # AiChatBot
 
-A CLI chatbot powered by Groq's Llama 3.3 70B model via the OpenAI-compatible API.
+A command-line chatbot powered by Groq's Llama 3.3 70B model.
 
-## How It Works
+## Features
 
-Loads a Groq API key from a `.env` file, creates an OpenAI-compatible client pointed at Groq's endpoint, and starts an interactive chat REPL. Maintains conversation history for context. Responses are printed character-by-character for a typewriter effect. Type `exit` or `quit` to end the session.
+- Interactive chat in the terminal using the OpenAI-compatible Groq API.
+- Keeps the conversation history during the session.
+- Prints responses with a small typewriter effect.
+- Type `exit` or `quit` to end the session.
 
-## Usage
+## Requirements
+
+- Python 3.13+
+- openai
+- python-dotenv
+- Groq API key
+
+## Setup
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and set `GROQ_API_KEY` to your key.
 
 ```bash
 pip install openai python-dotenv
-# or: uv sync (if using uv)
 ```
 
-Create a `.env` file with:
-```
-GROQ_API_KEY=your_key_here
+Or install with uv:
+
+```bash
+uv sync
 ```
 
-Run:
+## Run
+
 ```bash
 python main.py
 ```

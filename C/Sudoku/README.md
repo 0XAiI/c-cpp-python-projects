@@ -1,14 +1,27 @@
 # Sudoku
 
-Generates random Sudoku puzzles and solves them using recursive backtracking.
+A terminal Sudoku generator and solver.
 
-## How It Works
+## Features
 
-Console menu-driven app. Generates a puzzle by placing 25 random valid numbers on a 9×9 board. The solver uses recursive backtracking — tries numbers 1–9 in each empty cell and backtracks when a conflict is found in the row, column, or 3×3 box. Tracks attempts and solving time.
+- Generates a 9×9 puzzle by placing 25 random valid numbers.
+- Solves the puzzle with recursive backtracking.
+- Shows solving attempts and elapsed time.
+- Menu for generating, solving, and printing the board.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- libcs50
 
 ## Build
 
 ```bash
 make
-make run
+```
+
+## Run
+
+```bash
+./Sudoku
 ```

@@ -1,14 +1,27 @@
 # SnakeGame
 
-The classic Snake game — eat food, grow longer, avoid walls and yourself.
+The classic snake game built with Raylib.
 
-## How It Works
+## Features
 
-Raylib renders an 800×600 grid. The snake moves continuously in the current direction (controlled by arrow keys). Food spawns randomly avoiding the snake's body. Speed increases with score. Game over on wall or self collision. Press Enter or Space to restart.
+- Move with the arrow keys and eat food to grow.
+- Speed increases as the score grows.
+- Game over on hitting a wall or yourself.
+- Press Enter or Space to restart.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- Raylib
 
 ## Build
 
 ```bash
 make
-make run
+```
+
+## Run
+
+```bash
+./Snake
 ```

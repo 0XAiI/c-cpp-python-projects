@@ -1,14 +1,30 @@
 # OMORI
 
-A 2D exploration game inspired by OMORI, featuring character sprites, animations, collision detection, and interactive objects.
+A small 2D exploration game inspired by OMORI, built with Raylib.
 
-## How It Works
+## Features
 
-Raylib renders an 800×800 world. Control the OMORI character with arrow keys — the sprite changes direction based on movement. Collision detection prevents walking through walls and objects. Interact with doors and NPCs (including a cat). Features custom OMORI-themed fonts and atmospheric background music.
+- Move the character with the arrow keys.
+- Sprite changes direction with movement.
+- Collision with walls and objects.
+- Interact with doors and a cat.
+- Background music and sound effects.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- Raylib
 
 ## Build
 
 ```bash
 make
-make run
+```
+
+## Run
+
+Run from the project folder so the files in `image/` and `sound/` can be loaded:
+
+```bash
+./WS
 ```

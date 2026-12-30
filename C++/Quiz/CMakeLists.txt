@@ -7,9 +7,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(raylib CONFIG REQUIRED)
 
-file(GLOB SOURCES Include/*.cpp)
+file(GLOB SOURCES include/*.cpp)
 
 add_executable(Quiz ${SOURCES})
 
-target_include_directories(Quiz PRIVATE Include)
+target_include_directories(Quiz PRIVATE include)
 target_link_libraries(Quiz PRIVATE raylib)

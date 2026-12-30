@@ -1,14 +1,31 @@
 # Game
 
-A space shooter — control a spaceship, shoot lasers at descending aliens, and survive as long as possible.
+A space shooter built with Raylib.
 
-## How It Works
+## Features
 
-Raylib renders a 700×650 game window. Move with arrow keys, shoot with Space (with cooldown). Aliens descend in waves — shooting one adds to your score. Collision with an alien ends the game. High score is persisted to `Score.txt`. Includes laser and explosion sound effects and a custom font.
+- Move the spaceship with Left/Right and shoot with Space.
+- Descending aliens in waves; each hit adds score.
+- Collision with an alien ends the game.
+- Laser and explosion sound effects.
+- Saves the high score to `Score.txt`.
+
+## Requirements
+
+- CMake and a C++11 compiler
+- Raylib
 
 ## Build
 
 ```bash
-cd src && make
-make run
+cmake -B build -S .
+cmake --build build
+```
+
+## Run
+
+Run from the project folder so `img/`, `font/`, `sound/`, and `Score.txt` can be found:
+
+```bash
+./build/Game
 ```

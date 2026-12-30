@@ -1,16 +1,31 @@
 # MPlayer
 
-A music player with an audio visualizer that browses and plays music from your `~/Music` directory.
+A music player with an audio visualizer, built with SFML.
 
-## How It Works
+## Features
 
-Uses SFML for audio playback and graphics, and fzf for file selection. Supports MP4-to-WAV conversion via ffmpeg. Controls: Up/Down for volume, Left/Right for playback speed, M to mute, Space to play/pause, Q/Esc to quit. The visualizer renders real-time audio frequency bars.
+- Pick a track from `~/Music` with fzf or enter a file path.
+- Play MP3, WAV, FLAC, OGG, and MP4 files.
+- Converts MP4 files to WAV with ffmpeg.
+- Up/Down for volume, Left/Right for playback speed, M to mute, Space for play/pause, and Q/Esc to quit.
+- Real-time audio visualizer bars.
+
+## Requirements
+
+- CMake and a C++17 compiler
+- SFML 3
+- ffmpeg (for MP4 files)
+- fzf (optional, used on Linux to pick tracks)
 
 ## Build
 
 ```bash
-cd src && make
-make run
+cmake -B build -S .
+cmake --build build
 ```
 
-Requires SFML, fzf, and ffmpeg installed.
+## Run
+
+```bash
+./build/MPlayer
+```

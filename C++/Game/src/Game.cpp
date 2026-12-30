@@ -19,7 +19,7 @@ Game::Game() {
   alien.Init_Alien();
   alien.Init_Alien_Laser();
 
-  g_explosionSound = LoadSound("Sound/explosion.ogg");
+  g_explosionSound = LoadSound("sound/explosion.ogg");
   if (!isSoundValid(g_explosionSound)) {
     std::cerr << "Warning: Failed to load explosion.ogg" << std::endl;
   }
@@ -33,7 +33,7 @@ Game::~Game() {
 }
 
 void Game::loadFont() {
-  font = LoadFont("Font/Score_Font.ttf");
+  font = LoadFont("font/Score_Font.ttf");
   if (!ValidFont(font)) {
     std::cerr << "Warning: Failed to load font, using default" << std::endl;
   }

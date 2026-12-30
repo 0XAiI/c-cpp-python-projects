@@ -1,14 +1,29 @@
 # MatchGame
 
-A Match-3 puzzle game on a 10×10 grid. Match tiles (A–E) in 2×2 blocks or 3-in-a-row to clear them and score points.
+A Match-3 puzzle game on a 10×10 grid, built with Raylib.
 
-## How It Works
+## Features
 
-Raylib renders a grid of random letter tiles. Click to select, use arrow keys to move the selection, and right-click to randomize (costs 20 points). Matching logic checks rows, columns, and 2×2 blocks. Clear all tiles to win. Includes background music and a background image.
+- Clear tiles by matching 2×2 blocks or three in a row.
+- Select tiles with the mouse or arrow keys.
+- Right-click to randomize the board for 20 points.
+- Background image and background music.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- Raylib
 
 ## Build
 
 ```bash
 make
-make run
+```
+
+## Run
+
+Run from the project folder so the files in `resources/` can be loaded:
+
+```bash
+./match3
 ```

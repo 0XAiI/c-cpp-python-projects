@@ -1,14 +1,39 @@
 # TypeGame
 
-A typing speed and accuracy game with three difficulty levels (Easy, Medium, Hard).
+A typing speed and accuracy game with three difficulty levels.
 
-## How It Works
+## Features
 
-Raylib renders words on screen — type them correctly to advance. Real-time feedback shows green for correct letters, red for mistakes. Tracks accuracy (%), words per second, and wrong words. Stats are saved persistently to `UserData.txt`. Supports Ctrl+Backspace to delete 5 characters at once.
+- Easy, Medium, and Hard levels.
+- Live feedback with correct letters in green and mistakes in red.
+- Tracks accuracy, words per second, and wrong words.
+- Saves results to `include/UserData.txt`.
+- Ctrl+Backspace removes five characters at once.
+
+## Requirements
+
+- C compiler (`gcc`) and `make`
+- Raylib
 
 ## Build
 
 ```bash
-cd Src && make
+cd src
+make
+```
+
+## Run
+
+Run from the `src` folder so the font and data paths work:
+
+```bash
+cd src
+./main
+```
+
+Or build and run in one step:
+
+```bash
+cd src
 make run
 ```

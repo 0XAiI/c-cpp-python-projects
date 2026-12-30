@@ -1,16 +1,30 @@
 # Weather
 
-Fetches current weather data for all 58 Algerian wilayas (provinces) using the OpenWeatherMap API.
+Fetches the current weather for Algerian cities from the OpenWeatherMap API.
 
-## How It Works
+## Features
 
-Reads an API key from a `.env` file, prompts the user for an Algerian city name, validates it against a built-in list of all 58 provinces, then calls the OpenWeatherMap API via libcurl. The JSON response is parsed with json-c and displays temperature (°C), humidity, pressure, wind speed, cloudiness, and coordinates.
+- Accepts city names from the list of 58 Algerian provinces.
+- Shows temperature, humidity, pressure, wind speed, cloudiness, coordinates, and description.
+- Reads the API key from the `OPENWEATHER_API_KEY` environment variable.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- libcs50
+- libcurl
+- json-c
+- OpenWeatherMap API key
 
 ## Build
 
 ```bash
 make
-make run
 ```
 
-Requires `OPENWEATHER_API_KEY` in a `.env` file or as an environment variable.
+## Run
+
+```bash
+export OPENWEATHER_API_KEY=your_key_here
+./Weather
+```

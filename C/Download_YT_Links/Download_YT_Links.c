@@ -70,11 +70,11 @@ bool download_media(const char *link, const char *format, const char *options) {
     return false;
   }
 
-  MKDIR("Music");
+  MKDIR("music");
 
   // Final file path (used for the "play it now" step)
   char output[MAX_PATH];
-  snprintf(output, sizeof(output), "./Music/default_output.%s", format);
+  snprintf(output, sizeof(output), "./music/default_output.%s", format);
 
   char escaped_link[MAX_PATH];
   if (!escape_shell_arg(escaped_link, sizeof(escaped_link), link)) {
@@ -85,7 +85,7 @@ bool download_media(const char *link, const char *format, const char *options) {
   char command[MAX_COMMAND];
   snprintf(command, sizeof(command),
            "yt-dlp --no-playlist --force-overwrites %s "
-           "-o \"./Music/default_output.%%(ext)s\" \"%s\"",
+           "-o \"./music/default_output.%%(ext)s\" \"%s\"",
            options, escaped_link);
 
   printf("Downloading %s...\n", format);

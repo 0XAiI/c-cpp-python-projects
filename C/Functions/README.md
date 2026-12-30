@@ -1,14 +1,27 @@
 # Functions
 
-A mathematical function plotter that visualizes sin, cos, tan, exp, ln, linear, square, and absolute value functions.
+A small function plotter that draws common math functions in a Raylib window.
 
-## How It Works
+## Features
 
-Console menu lets you pick a function type, then a Raylib window opens and draws the function on a coordinate grid with labeled axes. Uses a 50px scale factor for clean rendering at 60 FPS.
+- Plots sin, cos, tan, exp, ln, x, x², and |x|.
+- Draws a coordinate grid with labeled axes.
+- Simple console menu for choosing the function.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- libcs50
+- Raylib
 
 ## Build
 
 ```bash
 make
-make run
+```
+
+## Run
+
+```bash
+./Functions
 ```

@@ -1,14 +1,31 @@
 # Paint
 
-A drawing application with circle brushes, adjustable size, and 9 predefined colors.
+A small drawing program built with SDL2.
 
-## How It Works
+## Features
 
-SDL2 renders an 800×750 canvas. Left-click and drag to draw with a circular brush. Adjust brush size with Up/Down arrows. Pick from 9 color swatches. Press S to save as PNG to the `Saves/` folder, Enter to clear the canvas, ESC/Q to quit.
+- Draw with a circular brush using the left mouse button.
+- Change brush size with the Up/Down arrow keys.
+- Choose from 9 colors.
+- Press S to save a PNG to `saves/`.
+- Press Enter to clear the canvas; Esc or Q to quit.
+
+## Requirements
+
+- CMake and a C++17 compiler
+- SDL2 and SDL2_image
 
 ## Build
 
 ```bash
-cd Src && make
-make run
+cmake -B build -S .
+cmake --build build
+```
+
+## Run
+
+Run from the project folder so `icon/` and `saves/` can be found:
+
+```bash
+./build/Paint
 ```

@@ -1,14 +1,27 @@
 # Translator
 
-Translates text between 30+ languages using the Google Translate free API endpoint.
+A terminal translation tool that uses the public Google Translate endpoint.
 
-## How It Works
+## Features
 
-Console app. User enters source language, target language, and text. The program constructs a Google Translate URL, fetches the result via libcurl, parses the response, and displays the translated text. Results are also saved to `Translation.txt`.
+- Translates text between the supported languages listed by the program.
+- Asks for source language, target language, and text.
+- Saves each translation to `Translation.txt`.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- libcs50
+- libcurl
 
 ## Build
 
 ```bash
 make
-make run
+```
+
+## Run
+
+```bash
+./Translator
 ```

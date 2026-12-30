@@ -178,8 +178,8 @@ void cleanup_app(AppContext *app) {
 int main(void) {
   printf("Image Viewer - Supports: JPG, PNG, TGA, BMP, PSD, GIF, HDR, PIC\n");
 
-  const char *filename = "./Images/example0.png";
-  const char *icon_path = "./Icon/icon.png";
+  const char *filename = "./images/example0.png";
+  const char *icon_path = "./icon/icon.png";
 
   AppContext app = {0};
 

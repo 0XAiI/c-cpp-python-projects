@@ -70,8 +70,8 @@ static void InitObjects(Cat *cat, Door *door) {
   cat->isCollision = false;
   door->isCollision = false;
 
-  cat->image = LoadImage("./Image/Cat.png");
-  door->image = LoadImage("./Image/Door.png");
+  cat->image = LoadImage("./image/Cat.png");
+  door->image = LoadImage("./image/Door.png");
 
   if (cat->image.data == NULL || door->image.data == NULL) {
     TraceLog(LOG_ERROR, "Could not load images");
@@ -119,12 +119,12 @@ static void InitOmori(Omori *omori) {
 
   omori->direction = DIRECTION_DOWN;
 
-  Image imageDown = LoadImage("./Image/OMORI.png");
-  Image imageUp = LoadImage("./Image/up.png");
-  Image imageLeft = LoadImage("./Image/left.png");
-  Image imageRight = LoadImage("./Image/right.png");
+  Image imageDown = LoadImage("./image/OMORI.png");
+  Image imageUp = LoadImage("./image/up.png");
+  Image imageLeft = LoadImage("./image/left.png");
+  Image imageRight = LoadImage("./image/right.png");
 
-  icon = LoadImage("./Image/OMORI.png");
+  icon = LoadImage("./image/OMORI.png");
 
   if (icon.data == NULL) {
     TraceLog(LOG_ERROR, "Could not load window icon");
@@ -258,7 +258,7 @@ static void DrawGameWindow(void) {
   float freezeTime = 0.0f;
   bool playingFreezeSound = false;
 
-  omori->music = LoadMusicStream("./Sound/OMORI.mp3");
+  omori->music = LoadMusicStream("./sound/OMORI.mp3");
 
   if (omori->music.ctxData == NULL) {
     TraceLog(LOG_ERROR, "Could not load music stream");
@@ -266,7 +266,7 @@ static void DrawGameWindow(void) {
     goto cleanup;
   }
 
-  omori->sound = LoadSound("./Sound/red-hands.mp3");
+  omori->sound = LoadSound("./sound/red-hands.mp3");
 
   if (omori->sound.frameCount == 0) {
     TraceLog(LOG_ERROR, "Could not load sound");

@@ -1,19 +1,31 @@
 # Quiz
 
-A quiz game with Undertale-inspired visuals — answer 10 questions across geography, math, science, and literature.
+A multiple-choice quiz game with Undertale-inspired visuals, built with Raylib.
 
-## How It Works
+## Features
 
-Raylib renders an 800×800 window. Control a heart-shaped character with arrow keys and collide with answer blocks to select. You have 60 seconds to finish all questions. Score is ranked at the end (S/A/B/C/D). Includes background music and a retro pixel font.
+- 10 questions across geography, math, science, and literature.
+- Move a heart character with the arrow keys to pick an answer.
+- 60-second timer per run.
+- Final score ranked from S to D.
+- Background music and retro pixel fonts.
+
+## Requirements
+
+- CMake and a C++17 compiler
+- Raylib
 
 ## Build
 
 ```bash
-cd Include && make
+cmake -B build -S .
+cmake --build build
 ```
 
-Then run from the `Src/` directory:
+## Run
+
+Run from the project folder so `font/`, `img/`, and `music/` can be found:
 
 ```bash
-cd ../Src && ./game.exe
+./build/Quiz
 ```

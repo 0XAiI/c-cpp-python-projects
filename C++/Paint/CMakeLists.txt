@@ -8,9 +8,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(SDL2 CONFIG REQUIRED)
 find_package(SDL2_image CONFIG REQUIRED)
 
-file(GLOB SOURCES Src/*.cpp)
+file(GLOB SOURCES src/*.cpp)
 
 add_executable(Paint ${SOURCES})
 
-target_include_directories(Paint PRIVATE Include)
+target_include_directories(Paint PRIVATE include)
 target_link_libraries(Paint PRIVATE SDL2::SDL2 SDL2_image::SDL2_image)

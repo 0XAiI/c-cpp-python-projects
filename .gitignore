@@ -1,72 +1,49 @@
-# env
+# Environment files
 .env
 
-# Binaries
-*.exe
-*.out
+# Build directories and CMake files
+build/
+cmake-build-*/
+CMakeCache.txt
+cmake_install.cmake
+*.ninja
+
+# Compiled files
 *.o
 *.obj
 *.a
 *.lib
 *.so
 *.dylib
-
-# Video/Media files
-*.mp4
-*.mp3
-*.wav
-*.ogg
-
-# Build artifacts
 *.dll
+*.exe
+*.out
 *.pdb
 *.ilk
 *.exp
 
-# IDE/Editor
-.vs/
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors and OS
 .vscode/
 .idea/
+.vs/
 *.swp
 *.swo
 *~
-
-# OS
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Temporary files
-*.tmp
-*.temp
-*.log
+# Generated runtime files
+C/QrCode/output.png
+C/Translator/Translation.txt
+C++/MPlayer/temp.wav
+C++/Paint/saves/*
+!C++/Paint/saves/.gitkeep
 
-# Dependency folders
-stb_image.h
-stb_image_write.h
-
-# Build directories
-build/
-cmake-build*/
-
-# vcpkg installed dependencies (regenerable from vcpkg.json)
-vcpkg_installed/
-
-# Precompiled headers and ML model binaries
-*.ipch
-*.h5
-
-# CMake build artifacts
-CMakeCache.txt
-cmake_install.cmake
-*.ninja
-*.obj.d
-
-# Generated output
-output.png
-C++/Paint/Saves/
-
-# Project specific
-Translation.txt
-Score.txt
-UserData.txt
+# Trained model (main.py trains a new one if it is missing)
+Python/DigitRecognition/model_cnn.h5

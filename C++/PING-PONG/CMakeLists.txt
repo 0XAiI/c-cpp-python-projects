@@ -9,9 +9,9 @@ find_package(SDL2 CONFIG REQUIRED)
 find_package(SDL2_image CONFIG REQUIRED)
 find_package(SDL2_ttf CONFIG REQUIRED)
 
-file(GLOB SOURCES main/main.cpp Include/*.cpp)
+file(GLOB SOURCES src/main.cpp include/*.cpp)
 
 add_executable(PingPong ${SOURCES})
 
-target_include_directories(PingPong PRIVATE Include)
+target_include_directories(PingPong PRIVATE include)
 target_link_libraries(PingPong PRIVATE SDL2::SDL2 SDL2_image::SDL2_image SDL2_ttf::SDL2_ttf)

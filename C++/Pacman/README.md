@@ -1,14 +1,31 @@
 # Pacman
 
-A faithful recreation of the classic Pac-Man arcade game using C++20 and SFML.
+A Pac-Man game built with C++20 and SFML.
 
-## How It Works
+## Features
 
-Tile-based map with Pac-Man (arrow keys), four ghosts with distinct AI behaviors, pellets, power pellets, scoring, and lives. Ghosts scatter, chase, and flee when Pac-Man eats a power pellet. Includes a menu screen, sound effects, and a custom font. 896×1078 window at 60 FPS.
+- Tile-based map with pellets and power pellets.
+- Move with the arrow keys or WASD.
+- Four ghosts with different behaviors; they chase, scatter, and flee.
+- Scoring, lives, and a menu screen.
+- Sound effects and custom fonts.
+
+## Requirements
+
+- CMake 3.20+ and a C++20 compiler
+- SFML
 
 ## Build
 
 ```bash
-mkdir -p build && cd build
-cmake .. && cmake --build .
+cmake -B build -S .
+cmake --build build
+```
+
+## Run
+
+Run from the project folder so the files in `assets/` can be loaded:
+
+```bash
+./build/Pacman
 ```

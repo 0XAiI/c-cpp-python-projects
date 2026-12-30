@@ -1,20 +1,33 @@
 # DigitRecognition
 
-A CNN-based handwritten digit recognition system trained on the MNIST dataset using TensorFlow/Keras.
+Handwritten digit recognition with a CNN, using TensorFlow/Keras and OpenCV.
 
-## How It Works
+## Features
 
-Loads MNIST (60k training, 10k test images), normalizes pixels, and trains a convolutional neural network:
-- Two Conv2D blocks (32 → 32, 64 → 64) with BatchNorm, MaxPool, Dropout
-- Dense layer (256) + BatchNorm + Dropout → 10-class softmax output
+- Trains a convolutional neural network on the MNIST dataset.
+- Loads `model_cnn.h5` if it exists instead of retraining.
+- Reads 28×28 grayscale images from `digits/`.
+- Prints each prediction with confidence and displays the image with matplotlib.
+- Prints final test loss and accuracy.
 
-If a saved model (`model_cnn.h5`) exists, it loads that instead of retraining. Then it reads 28×28 grayscale images from `digits/`, inverts colors (MNIST convention), and predicts each digit with confidence scores. Displays results with matplotlib.
+## Requirements
 
-## Usage
+- Python 3
+- tensorflow
+- opencv-python
+- numpy
+- matplotlib
+
+## Install
 
 ```bash
 pip install tensorflow opencv-python numpy matplotlib
-python main.py
 ```
 
-Place 28×28 grayscale digit images in `digits/` for prediction.
+## Run
+
+Run from the project folder so `digits/` and `model_cnn.h5` are found:
+
+```bash
+python main.py
+```

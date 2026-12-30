@@ -1,14 +1,27 @@
-# QJG — Quote & Joke Generator
+# QJG
 
-Fetches random quotes from quotable.io and random jokes from official-joke-api.appspot.com.
+A quote and joke generator for the terminal.
 
-## How It Works
+## Features
 
-Menu-driven console app. Uses libcurl to call free public APIs, parses the JSON response with cJSON, and displays the result. No API keys required.
+- Fetches a random quote from quotable.io.
+- Fetches a random joke from official-joke-api.appspot.com.
+- No API key required.
+
+## Requirements
+
+- C compiler (`clang`) and `make`
+- libcurl
+- cJSON
 
 ## Build
 
 ```bash
 make
-make run
+```
+
+## Run
+
+```bash
+./QJG
 ```
